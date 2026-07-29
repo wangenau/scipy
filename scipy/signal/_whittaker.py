@@ -8,7 +8,7 @@ from scipy.special import binom
 
 def _solveh_banded(ab, b, calc_logdet=False):
     """
-    Solve the equation ``a @ x = b`` for ``x``,  where ``a`` is the 
+    Solve the equation ``a @ x = b`` for ``x``,  where ``a`` is the
     Hermitian positive-definite banded matrix defined by `ab`.
 
     Same as scipy.linalg.solveh_banded(lower=True, check_finite=False), but:
@@ -260,7 +260,7 @@ def _polynomial_fit(y, lamb, order=2, weights=None, calc_logdet=False):
     poly = np.polynomial.Polynomial.fit(x=x_range, y=y, deg=order - 1, w=weights)
     if calc_logdet:
         # For large lambda, log|W + lambda D'D| ~ log|lambda D'D|
-        # (with determinant understood as product of non-zero eigenvalues). 
+        # (with determinant understood as product of non-zero eigenvalues).
         logdet_DtD = _logdet_difference_matrix(order=order, n=n)
         logdet = (n - order) * np.log(lamb) + logdet_DtD
     else:
@@ -274,7 +274,7 @@ def _solve_WH_banded(y, lamb, order=2, weights=None, calc_logdet=False, warn_use
 
     A @ x = y
     A = I + lamb * P = I + lamb * D' @ D
-    D = difference matrix of order=`order` 
+    D = difference matrix of order=`order`
 
     With weights W = diag(weights):
     A = W + lamb * P
@@ -383,7 +383,7 @@ def _logdet_difference_matrix(order, n):
         return np.log(n)
     logdet = 0.0
     for i in range(1, p+1):
-        logdet += np.log(binom(n + i - 1, 2*i - 1) / binom(2*i, i)) 
+        logdet += np.log(binom(n + i - 1, 2*i - 1) / binom(2*i, i))
     logdet += np.log(binom(2*p, p))
     return logdet
 

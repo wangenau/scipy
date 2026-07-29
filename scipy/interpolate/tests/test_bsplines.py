@@ -1860,7 +1860,7 @@ class TestLSQ:
 
     @parametrize_lsq_methods
     def test_clamp_values_wrong_knot_location(self, method, xp):
-        # (k+1) multiplicity knot vector but the repeated value doesn't match 
+        # (k+1) multiplicity knot vector but the repeated value doesn't match
         # x[0]/x[-1]. Should be rejected, otherwise clamp gives wrong results.
         x_np = self.x
         k = self.k
@@ -1925,7 +1925,7 @@ class TestLSQ:
             elif clamp_values[1] is None:
                 assert math.isclose(sp(x[0]), clamp_values[0])
 
-    @pytest.mark.parametrize("clamp_values", [(5, 8), (1.12, 3.14), (3.14, 22), 
+    @pytest.mark.parametrize("clamp_values", [(5, 8), (1.12, 3.14), (3.14, 22),
                                     (1, 1000), (0, math.inf), (math.nan, 10),
                                     (0, 0)])
     @parametrize_lsq_methods
@@ -1960,7 +1960,7 @@ class TestLSQ:
         with assert_raises(TypeError):
             make_lsq_spline(
                 x_xp, y_xp, t_xp, k=k, method=method,
-                clamp_values=((0.5, -0.5), (-0.3, 0.7)) 
+                clamp_values=((0.5, -0.5), (-0.3, 0.7))
             )
 
     @parametrize_lsq_methods
@@ -2000,7 +2000,7 @@ class TestLSQ:
 
     @parametrize_lsq_methods
     def test_clamp_values_matches_dense_reference(self, method):
-        # Compare against a dense implementation 
+        # Compare against a dense implementation
         # Inspired from the following stackoverflow answer.
         # https://stackoverflow.com/questions/78482220/fixing-boundary-values-on-a-spline
         # Array API is skipped here since the reference implementation

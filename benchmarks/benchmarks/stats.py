@@ -591,8 +591,8 @@ class ContinuousFitAnalyticalMLEOverride(Benchmark):
         # shapes need to come before loc and scale in rvs call.
         # param_values is [loc, scale, *shapes] (same order as fnames).
         # Pass shapes positionally, loc and scale by keyword.
-        self.data = self.distn.rvs(*param_values[2:], loc=param_values[0], 
-                                   scale=param_values[1], 
+        self.data = self.distn.rvs(*param_values[2:], loc=param_values[0],
+                                   scale=param_values[1],
                                    size=1000,
                                    random_state=np.random.default_rng(4653465))
 

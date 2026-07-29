@@ -79,7 +79,7 @@ def _get_fitpack_packed_column(A_packed, offset, k, j, m):
     col = np.zeros(m)
     rows = np.where(in_band)[0]
     col[rows] = A_packed[rows, p[rows]]
-    return col 
+    return col
 
 def _reduce_packed_for_clamp(A_packed, offset, nc, k, y_w, ci, cf):
     """
@@ -124,7 +124,7 @@ def _reduce_packed_for_clamp(A_packed, offset, nc, k, y_w, ci, cf):
 
     # Identifying rows touching dropped columns
     A_col0_mask = offset_kept == 0
-    A_col_last_mask = offset_kept + k == nc -1 
+    A_col_last_mask = offset_kept + k == nc -1
 
     A_reduced = np.zeros_like(A_kept) # (m - 2, k + 1) or (m - 1, k + 1)
 
@@ -139,7 +139,7 @@ def _reduce_packed_for_clamp(A_packed, offset, nc, k, y_w, ci, cf):
     A_reduced[elements_undroped] = A_kept[elements_undroped]
 
     elements_col0_only = A_col0_mask & ~A_col_last_mask
-    elements_last_only = ~A_col0_mask & A_col_last_mask 
+    elements_last_only = ~A_col0_mask & A_col_last_mask
 
     # Touching Col0: Shift elements by left and copy
     if cf is None:
@@ -258,7 +258,7 @@ def _norm_eq_clamp_preprocess(ab, rhs, n, k, extradim, ci, cf):
     and last columns of the symmetric A.T @ A is equivalent to slicing
     ab[:, 1:-1].
 
-    References: 
+    References:
     - https://stackoverflow.com/questions/78482220
     - https://pages.mtu.edu/%7Eshene/COURSES/cs3621/NOTES/INT-APP/CURVE-APP-global.html
     """
@@ -2158,7 +2158,7 @@ def make_interp_spline(x, y, k=3, t=None, bc_type=None, axis=0,
 
 
 @xp_capabilities(cpu_only=True, jax_jit=False, allow_dask_compute=True)
-def make_lsq_spline(x, y, t, k=3, w=None, axis=0, check_finite=True, *, method="qr", 
+def make_lsq_spline(x, y, t, k=3, w=None, axis=0, check_finite=True, *, method="qr",
 clamp_values=None):
     r"""Create a smoothing B-spline satisfying the Least SQuares (LSQ) criterion.
 
@@ -2202,10 +2202,10 @@ clamp_values=None):
         "qr" (Use the QR factorization of the design matrix).
         Default is "qr".
     clamp_values : tuple, optional
-        A 2-tuple ``(ci, cf)`` where each element is either a real number, 
-        a numeric array or ``None``. Pins the spline's value at ``x[0]`` 
-        to ``ci`` and at ``x[-1]`` to ``cf``. ``None`` leaves that endpoint 
-        unclamped. For example, ``(5, None)`` clamps ``x[0]`` to ``5`` and 
+        A 2-tuple ``(ci, cf)`` where each element is either a real number,
+        a numeric array or ``None``. Pins the spline's value at ``x[0]``
+        to ``ci`` and at ``x[-1]`` to ``cf``. ``None`` leaves that endpoint
+        unclamped. For example, ``(5, None)`` clamps ``x[0]`` to ``5`` and
         leaves ``x[-1]`` free. Requires the knot vector to have multiplicity
         ``k + 1`` located exactly at the clamped endpoint(s) and be equal to
         ``x[0]`` and ``x[-1]``.
@@ -2370,7 +2370,7 @@ clamp_values=None):
                              check_finite=check_finite).reshape(rhs.shape)
 
         if clamp_values is not None:
-            nc_full = n   # full coefficient count 
+            nc_full = n   # full coefficient count
             c = _lsq_clamp_postprocess(c, ci, cf, nc_full)
 
     elif method == "qr":

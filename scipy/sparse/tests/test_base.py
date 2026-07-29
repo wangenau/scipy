@@ -1086,7 +1086,7 @@ class _TestCommon:
             check(dtype)
 
     def test_sum_dtype_pair_of_dtypes(self):
-        # Test sum with dtype on data of various input dtypes 
+        # Test sum with dtype on data of various input dtypes
         # to ensure elements are cast before summing
         base_dat = array([[0.6, 0.7],
                           [0.8, 0.9]])

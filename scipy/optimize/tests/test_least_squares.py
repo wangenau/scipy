@@ -867,11 +867,11 @@ def test_callback():
 
     # Try for all the implemented methods: trf, trf_bounds and dogbox
     calls = [
-        lambda callback: least_squares(fun_trivial, 5.0, method='trf', 
+        lambda callback: least_squares(fun_trivial, 5.0, method='trf',
                                        callback=callback),
-        lambda callback: least_squares(fun_trivial, 5.0, method='trf', 
+        lambda callback: least_squares(fun_trivial, 5.0, method='trf',
                                        bounds=(-8.0, 8.0), callback=callback),
-        lambda callback: least_squares(fun_trivial, 5.0, method='dogbox', 
+        lambda callback: least_squares(fun_trivial, 5.0, method='dogbox',
                                        callback=callback)
     ]
 
