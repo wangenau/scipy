@@ -2496,7 +2496,7 @@ def test_orders_gauss(xp):
 )
 def test_valid_origins1(xp):
     """Regression test for #1311."""
-    
+
     def func(x):
         return xp.mean(x)
 

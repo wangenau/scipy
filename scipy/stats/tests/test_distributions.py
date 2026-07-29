@@ -8611,7 +8611,7 @@ class TestTukeyLambda:
         # Check that the cdf is always increasing except when it saturates 
         # to 1.0
         assert np.all(np.diff(cdf[cdf < 1]) > 0)
-        
+
 class TestLevy:
 
     def test_levy_cdf_ppf(self):

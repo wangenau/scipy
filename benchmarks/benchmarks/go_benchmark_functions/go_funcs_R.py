@@ -130,15 +130,15 @@ class Ratkowsky02(Benchmark):
         - b_m x[2]))^2
 
     where
-    
+
     .. math::
-        
+
         \begin{cases}
         a=[8.93, 10.8, 18.59, 22.33, 39.35, 56.11, 61.73, 64.62, 67.08]\\
         b=[9., 14., 21., 28., 42., 57., 63., 70., 79.]\\
         \end{cases}       
-        
-        
+
+
     Here :math:`x_1 \in [1, 100]`, :math:`x_2 \in [0.1, 5]` and
     :math:`x_3 \in [0.01, 0.5]`
 

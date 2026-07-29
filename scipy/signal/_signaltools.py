@@ -1645,7 +1645,7 @@ def medfilt(volume, kernel_size=None):
     --------
     scipy.ndimage.median_filter
     scipy.signal.medfilt2d
-    
+
     Examples
     --------
     Apply a 1-D median filter to an array containing noise spikes.
@@ -1667,10 +1667,10 @@ def medfilt(volume, kernel_size=None):
     array([1, 2, 2, 2, 2, 2, 1, 1, 1])
 
     Kernel size 1 acts as an identity operator.
-    
+
     >>> signal.medfilt(x, kernel_size=1)
     array([  1,   2, 100,   2,   1,   1,  35,  30,   1])
-    
+
     """
     xp = array_namespace(volume)
     volume = xp.asarray(volume)

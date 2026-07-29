@@ -387,9 +387,9 @@ def trf_bounds(fun, jac, x0, f0, J0, lb, ub, ftol, xtol, gtol, max_nfev,
         else:
             step_norm = 0
             actual_reduction = 0
-            
+
         iteration += 1
-            
+
         # Call callback function and possibly stop optimization
         if callback is not None:
             intermediate_result = OptimizeResult(
@@ -564,7 +564,7 @@ def trf_no_bounds(fun, jac, x0, f0, J0, ftol, xtol, gtol, max_nfev,
             actual_reduction = 0
 
         iteration += 1
-        
+
         # Call callback function and possibly stop optimization
         if callback is not None:
             intermediate_result = OptimizeResult(

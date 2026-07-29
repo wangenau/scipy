@@ -135,7 +135,7 @@ def _reduce_packed_for_clamp(A_packed, offset, nc, k, y_w, ci, cf):
         elements_undroped = ~A_col_last_mask
     else:
         elements_undroped = ~A_col0_mask & ~A_col_last_mask
-    
+
     A_reduced[elements_undroped] = A_kept[elements_undroped]
 
     elements_col0_only = A_col0_mask & ~A_col_last_mask
@@ -168,7 +168,7 @@ def _reduce_packed_for_clamp(A_packed, offset, nc, k, y_w, ci, cf):
 
 def _validate_clamp_values(clamp_values, k, t, y, x, xp, check_finite=True):
     """Checks if clamp_values has valid values or not."""
-    
+
     if not isinstance(clamp_values, list | tuple):
         raise ValueError(
             f"clamp_values should be a tuple or list, got type {type(clamp_values)}."
@@ -177,12 +177,12 @@ def _validate_clamp_values(clamp_values, k, t, y, x, xp, check_finite=True):
         raise ValueError(
             f"Expect clamp_values to be of length 2, got {len(clamp_values)}."
         )
-    
+
     ci_raw, cf_raw = clamp_values
-    
+
     if ci_raw is None and cf_raw is None:
         raise ValueError("At least one clamp value must not be None")
-    
+
     # array_namespace validates that clamp_values is compatible with xp's
     # namespace. Plain Python scalars and None are accepted regardless of
     # xp (per array_namespace's own handling), but non-scalar array-likes
@@ -200,7 +200,7 @@ def _validate_clamp_values(clamp_values, k, t, y, x, xp, check_finite=True):
             raise ValueError(
                 f"clamp_values[{side}] should be a real, finite number, got {val!r}."
             )
-        
+
         if np.iscomplexobj(arr):
             raise ValueError(
                 f"clamp_values[{side}] should be a real number, "
@@ -216,10 +216,10 @@ def _validate_clamp_values(clamp_values, k, t, y, x, xp, check_finite=True):
             )
         arr = arr.reshape(-1)
         return arr
-        
+
     ci = _prepare(ci_raw, 0) if ci_raw is not None else None
     cf = _prepare(cf_raw, 1) if cf_raw is not None else None
-    
+
     if ci is not None:
         if np.any(t[:k+1] != t[0]):
             raise ValueError(f"Left clamp requires t[:{k+1}] to all equal t[0]")
@@ -227,7 +227,7 @@ def _validate_clamp_values(clamp_values, k, t, y, x, xp, check_finite=True):
             raise ValueError(
                 f"Left clamp requires t[0] == x[0], got t[0]={t[0]}, x[0]={x[0]}"
             )
-    
+
     if cf is not None:
         if np.any(t[-(k+1):] != t[-1]):
             raise ValueError(f"Right clamp requires t[-{k+1}:] to all equal t[-1]")
@@ -235,7 +235,7 @@ def _validate_clamp_values(clamp_values, k, t, y, x, xp, check_finite=True):
             raise ValueError(
                 f"Right clamp requires t[-1] == x[-1], got t[-1]={t[-1]}, x[-1]={x[-1]}"
             )
-    
+
     return ci, cf
 
 def _norm_eq_clamp_preprocess(ab, rhs, n, k, extradim, ci, cf):
@@ -2399,7 +2399,7 @@ clamp_values=None):
 def _lsq_clamp_preprocess(A, offset, nc, k, y_w, ci, cf, x, y, w):
     """
     Apply the clamp preprocessing to packed matrix + RHS for the QR path.
-    
+
     Adjusts y_w for the pinned coefficients, reduces (A, offset, nc) by
     dropping boundary rows and dense columns 0 and nc-1, and returns
     everything ready to feed into qr_reduce + fpback.
@@ -2412,13 +2412,13 @@ def _lsq_clamp_preprocess(A, offset, nc, k, y_w, ci, cf, x, y, w):
     if cf is not None:  # right is clamped, need cf contribution
         A_col_last = _get_fitpack_packed_column(A, offset, k, nc - 1, y_w.shape[0])
         y_w_new = y_w_new - A_col_last[:, None] * cf[None, :]
-    
+
     y_w = y_w_new
 
     A, offset, nc, y_w = _reduce_packed_for_clamp(
         A, offset, nc, k, y_w, ci, cf
     )
-    
+
     if cf is None:
         x_reduced = x[1:]
         y_reduced = y[1:]
@@ -2431,7 +2431,7 @@ def _lsq_clamp_preprocess(A, offset, nc, k, y_w, ci, cf, x, y, w):
         x_reduced = x[1: -1]
         y_reduced = y[1: -1]
         w_reduced = w[1: -1]
-    
+
     return A, offset, nc, y_w, x_reduced, y_reduced, w_reduced
 
 
@@ -2440,7 +2440,7 @@ def _lsq_clamp_postprocess(c_free, ci, cf, nc_full):
     """
     extradim = c_free.shape[1] if c_free.ndim > 1 else 1
     c_full = np.zeros((nc_full, extradim))
-    
+
     if cf is None:
         # Only ci pinned at position 0, free coefficients fill the rest
         c_full[0, :] = ci
@@ -2454,7 +2454,7 @@ def _lsq_clamp_postprocess(c_free, ci, cf, nc_full):
         c_full[0, :] = ci
         c_full[-1, :] = cf
         c_full[1:-1, :] = c_free.reshape(nc_full - 2, extradim)
-    
+
     return c_full
 
 def _lsq_solve_qr_for_root_rati_periodic(x, y, t, k, w):
@@ -2491,12 +2491,12 @@ def _lsq_solve_qr(x, y, t, k, w, periodic=False, ci=None, cf=None):
         if ci is not None or cf is not None:
             return _lsq_solve_qr_clamp_values(
                 x, y, t, k, w, ci=ci, cf=cf,            )
-        
+
         else:
             _dierckx.qr_reduce(A, offset, nc, y_w)
             c, residuals, fp = _dierckx.fpback(A, nc, x, y, t, k, w, y_w)
             return A, y_w, c, fp, residuals
-    
+
     else:
         # Ref: https://github.com/scipy/scipy/blob/maintenance/1.16.x/scipy/interpolate/fitpack/fpperi.f#L221-L238
         R, H1, H2, offset, nc = _dierckx.data_matrix_periodic(x, t, k, w, False)
@@ -2510,7 +2510,7 @@ def _lsq_solve_qr(x, y, t, k, w, periodic=False, ci=None, cf=None):
 
 def _lsq_solve_qr_clamp_values(x, y, t, k, w, ci, cf):
     """Solve for the LSQ spline coeffs given x, y, knots and clamp_values.
-    
+
     `y` is always 2D: for 1D data, the shape is ``(m, 1)``.
     `w` is always 1D: one weight value per `x` value.
     `clamp_values` is always 2D: matches the shape of `y`.

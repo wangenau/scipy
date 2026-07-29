@@ -83,7 +83,7 @@ class TestLinearOperator:
                 'rmatmat': lambda x: xp.conj(A.T) @ x,
                 'matmat': lambda x: A @ x
             }]
-        
+
         _asarray = partial(xp.asarray, dtype=xp.complex128)
 
         for matvecs in get_matvecs(_asarray(self.A)):
@@ -333,7 +333,7 @@ class TestLinearOperator:
         A.rdot(xp.ones((3, 3)))
         with pytest.raises(ValueError, match=msg):
             A.rdot(xp.ones((4, 4)))
-        
+
 
 @pytest.mark.skip_xp_backends("dask.array", reason="https://github.com/dask/dask/issues/11711")
 class TestDotTests:
@@ -425,13 +425,13 @@ class TestDotTests:
                 v = v + (1j * rng.standard_normal(v_shape, dtype=dtype))
             u = xp.asarray(u)
             v = xp.asarray(v)
-    
+
             op_u = op.matvec(u)
             opH_v = op.rmatvec(v)
-    
+
             op_u_H_v = xp.vecdot(op_u, v, axis=-1)
             uH_opH_v = xp.vecdot(u, opH_v, axis=-1)
-    
+
             rtol = 1e-12 if np.finfo(data_dtype).eps < 1e-8 else 1e-5
             atol = 2e-15 if np.finfo(data_dtype).eps < 1e-8 else 1e-5
             xp_assert_close(op_u_H_v, uH_opH_v, rtol=rtol, atol=atol)
@@ -566,7 +566,7 @@ class TestDotTests:
         op = interface.LinearOperator(  # type:ignore[call-arg]
             shape=shape, dtype=dtype, matvec=mv, rmatvec=rmv, xp=xp
         )
-        
+
         self.check_matvec(xp, op, data_dtype=args.data_dtype, complex_data=args.complex)
         self.check_matmat(xp, op, data_dtype=args.data_dtype, complex_data=args.complex)
 
@@ -723,7 +723,7 @@ class TestAsLinearOperator:
             cases.append((HasRmatvec(dtype), original))
             cases.append((HasAdjoint(dtype), original))
             cases.append((HasRmatmat(dtype), original))
-            
+
             cases.append((interface.aslinearoperator(original.T).T, original))
             cases.append((
                 interface.aslinearoperator(original.T).H,
@@ -735,7 +735,7 @@ class TestAsLinearOperator:
             )
 
             return cases
-        
+
         cases.append((matrix(original, dtype=dtype), original))
         cases.append((np.array(original, dtype=dtype), original))
         cases.append((sparse.csr_array(original, dtype=dtype), original))
@@ -744,7 +744,7 @@ class TestAsLinearOperator:
         cases.append((HasAdjoint(dtype), original))
         cases.append((HasRmatmat(dtype), original))
         return cases
-    
+
     def setup_method(self):
         self.cases = []
         make_cases = self.make_cases
@@ -882,7 +882,7 @@ class TestAsLinearOperator:
                 assert_equal(A.dtype, M.dtype)
 
             assert hasattr(A, 'args')
-            
+
 @pytest.mark.xfail_xp_backends('dask.array', reason=(
     "dask does not support broadcast_shapes(). " 
     "See: https://github.com/data-apis/array-api-compat/issues/439"
@@ -1201,7 +1201,7 @@ def test_batch(left, operator_definition, batch_A, batch_x, dtype, xp):
         x_row = x_row + 1j * rng.random(x_row.shape)
         x_col = x_col + 1j * rng.random(x_col.shape)
         x_mat = x_mat + 1j * rng.random(x_mat.shape)
-    
+
     A_, x_row, x_col, x_mat = (xp.asarray(x) for x in (A_, x_row, x_col, x_mat))
 
     def matvec(A, x):

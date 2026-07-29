@@ -75,13 +75,13 @@ def whittaker_henderson(signal, *, lamb="reml", order=2, weights=None):
 
     In econometrics, the WH graduation of order 2 is referred to as the
     Hodrick-Prescott filter [4]_.
-    
+
     Parameters
     ----------
     signal : array_like
         A one-dimensional array of length ``order + 1`` representing equidistant data
         points of a signal, e.g. a time series with constant time lag.
-    
+
     lamb : str or float, optional
         Smoothing or penalty parameter, default is ``"reml"`` which minimizes the
         restricted maximum likelihood (REML) criterion to find the parameter ``lamb``.
@@ -219,7 +219,7 @@ def whittaker_henderson(signal, *, lamb="reml", order=2, weights=None):
         if weights.shape != signal.shape:
             msg = "Input array weights must have the same shape as the signal array."
             raise ValueError(msg)
-        
+
     if weights is None:
         if not np.isfinite(signal).all():
             raise ValueError("Input array signal must be finite.")
@@ -271,7 +271,7 @@ def _polynomial_fit(y, lamb, order=2, weights=None, calc_logdet=False):
 def _solve_WH_banded(y, lamb, order=2, weights=None, calc_logdet=False, warn_user=True):
     """
     Solve the WH optimization problem via the normal equations.
-    
+
     A @ x = y
     A = I + lamb * P = I + lamb * D' @ D
     D = difference matrix of order=`order` 
@@ -390,7 +390,7 @@ def _logdet_difference_matrix(order, n):
 
 def _reml(lamb, y, order, weights=None):
     """Calculate the restricted maximum likelihood (REML).
-    
+
     Parameters
     ----------
     lamb : penalty

@@ -567,7 +567,7 @@ class TestNoncentralTFunctions:
 
     # def nct_cdf(df, nc, x):
     #     df, nc, x = map(mp.mpf, (df, nc, x))
-        
+
     #     def f(df, nc, x):
     #         phi = mp.ncdf(-nc)
     #         y = x * x / (x * x + df)
